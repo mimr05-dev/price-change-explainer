@@ -42,7 +42,7 @@ it came from. Where no reason was written, the tool says so instead of guessing.
 1. **Download** `PriceChangeExplainer-Setup-<version>.exe` from the
    [Releases page](https://github.com/mimr05-dev/price-change-explainer/releases).
 2. **Run it.** Windows may say "Windows protected your PC" because the installer is not code-signed: click
-   **More info**, then **Run anyway**. Click Next, then Finish.
+   **More info**, then **Run anyway**. Click Next, then Finish. (Tested on my own Windows 11 computer.)
 3. **Open** "Price Change Explainer" from the Start menu or the desktop. A small window opens (closing it stops the
    program) and your browser opens the page.
 4. **First time only:** paste your AI key and press **Test key**; choose the folder with the SAP export files and
@@ -73,8 +73,8 @@ Try first: *"Why did the RICE COOKER 1.8L cost more this year?"* (open 200001).
 ## Demo video
 https://github.com/user-attachments/assets/REPLACE-WITH-YOUR-VIDEO-LINK
 
-*(Up to 3 minutes: choose a product, the comparison, the AI answer with sources, and the hard case of a blank
-reason and a supplier text with a hidden instruction. See GITHUB_GUIDE section 6 for embedding.)*
+*(About 2 minutes: re-costing check, installing from the release, first-run setup, the comparison, the AI answer
+with its sources, and the hard case of blank or vague supplier remarks.)*
 
 ## Architecture
 ![Architecture and data flow](docs/architecture.png)
@@ -115,7 +115,8 @@ on the prototype (file loading 1.5 s, comparison 0.2 s, AI answer up to 30 s; re
 | **Total** | **60** | **4.6** |
 
 Time saved: **about 55 minutes (92%)** per question. Assumptions: an experienced officer, files at hand, no
-interruptions. Re-measure the "after" row with your own key and record it in the table.
+interruptions. Measured on my own computer with gpt-6-luna: the AI answer for RICE COOKER 1.8L took 6.2 s
+(7,256 tokens in, 988 out, USD 0.0012).
 
 ## Cost estimate
 Measured on the evaluation run: about 8,600 input and 1,300 output tokens per question (output includes the model's
