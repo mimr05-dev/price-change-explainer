@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src tests eval
+      - run: python -m pytest -q
+        env:
+          LLM_PROVIDER: stub
+      - name: re-costing reproduces SAP on the sample data
+        run: PYTHONPATH=src python -m pce check --exports sample_data/exports --company sample_data/company_files

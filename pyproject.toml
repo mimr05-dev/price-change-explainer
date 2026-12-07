@@ -1,0 +1,21 @@
+[project]
+name = "price-change-explainer"
+version = "1.0.0"
+description = "Explains why a product's material cost changed, from SAP downloads and Excel price lists (Scenario 1)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B023"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pce/web.py" = ["E501"]   # the HTML templates have long lines
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:urllib3"]

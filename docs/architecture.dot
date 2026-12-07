@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_legacy { label="LEGACY (unchanged, read only)"; style="filled"; color="#f1f1f1";
+    sap [label="Mock SAP system\n(SQL Server, display only)\nNO connection from us", fillcolor="#e0e0e0"];
+    exp [label="exports/\nSAP_EXPORT_BOM.csv\nSAP_EXPORT_COSTED_BOM.csv\nSAP_EXPORT_PRICE_CONDITIONS.csv\nSE16_MARA / LFA1 / TCURR.txt", fillcolor="#ffffff"];
+    co [label="company_files/\nprice_lists/PriceList_*.xlsx\nOld Product Bom/OldBOM_FY2025_*.xlsx", fillcolor="#ffffff"];
+    sap -> exp [label="EXPORT screen\nwrites files"];
+  }
+  subgraph cluster_new { label="NEW: Price change explainer (Python, runs on 127.0.0.1)"; style="filled"; color="#e8efff";
+    read [label="1. Clean\nsap_exports.py  price_lists.py\nold_bom.py  safety.py", fillcolor="#ffffff"];
+    link [label="2. Link\nsuppliers.py (name -> SAP vendor)\npipeline.py (4-decimal prices,\nre-costing check vs SAP)", fillcolor="#ffffff"];
+    cmp [label="3. Compare (all maths in code)\ncompare.py: new vs old BOM,\nprice steps -> remark, FX effect,\nflags, 2027 outlook", fillcolor="#ffffff"];
+    ai [label="4. Word the answer\nai.py + prompts/explain_v1.md\nminimal facts only; validate ids,\nkinds, numbers; fallback if fails", fillcolor="#fff4d6"];
+    out [label="5. Answer for procurement\nweb.py / answer.py\nthemes + quotes with\nfile / sheet / row", fillcolor="#ffffff"];
+    log [label="logs/run_log.jsonl\n(input, output, tokens,\ntime, cost)", shape=note, fillcolor="#ffffff"];
+    read -> link -> cmp -> ai -> out; ai -> log;
+  }
+  llm [label="AI service\n(OpenAI-compatible API,\nuser's own key)", shape=ellipse, fillcolor="#fde2e2"];
+  user [label="Procurement user\n(browser)", shape=ellipse, fillcolor="#e3f7e3"];
+  exp -> read [label="read only"]; co -> read [label="read only"];
+  ai -> llm [label="facts JSON\n(no file paths,\nno key in logs)"]; llm -> ai [label="JSON answer"];
+  out -> user;
+}
