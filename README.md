@@ -71,7 +71,11 @@ Try first: *"Why did the RICE COOKER 1.8L cost more this year?"* (open 200001).
 | Folder not accepted | The SAP folder must hold all 6 download files; the company folder must hold `price_lists` and `Old Product Bom`. |
 
 ## Demo video
-https://github.com/user-attachments/assets/REPLACE-WITH-YOUR-VIDEO-LINK
+
+
+https://github.com/user-attachments/assets/2e44092a-869a-43bb-9496-901af4d71159
+
+
 
 *(About 2 minutes: re-costing check, installing from the release, first-run setup, the comparison, the AI answer
 with its sources, and the hard case of blank or vague supplier remarks.)*
